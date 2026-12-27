@@ -1,0 +1,1447 @@
+{
+  "namespace": "Google.Firestore",
+  "module": "Google Firestore",
+  "root": "/v1",
+  "spelling": {
+    "verb": ":"
+  },
+  "operations": {
+    "POST /v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}": "create"
+  },
+  "corrections": {
+    "paths": {
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{parent}/{collectionId}": null,
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{document_id}/{name}": null,
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{document_id}/{parent}/{collectionId}": null,
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{document_id}/{parent}:listCollectionIds": null,
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{document_id}/{parent}:partitionQuery": null,
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{document_id}/{parent}:runAggregationQuery": null,
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{document_id}/{parent}:runQuery": null,
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}": {
+        "get": {
+          "description": "Gets a single document.",
+          "operationId": "firestore.projects.databases.documents.get",
+          "parameters": [
+            {
+              "name": "mask.fieldPaths",
+              "in": "query",
+              "description": "The list of field paths in the mask. See Document.fields for a field path syntax reference.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "readTime",
+              "in": "query",
+              "description": "Reads the version of the document at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "requestOptions.requestTags",
+              "in": "query",
+              "description": "Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded).",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "transaction",
+              "in": "query",
+              "description": "Reads the document in a transaction.",
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Document"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ],
+          "x-lists": false
+        },
+        "delete": {
+          "description": "Deletes a document.",
+          "operationId": "firestore.projects.databases.documents.delete",
+          "parameters": [
+            {
+              "name": "currentDocument.exists",
+              "in": "query",
+              "description": "When set to `true`, the target document must exist. When set to `false`, the target document must not exist.",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "currentDocument.updateTime",
+              "in": "query",
+              "description": "When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "requestOptions.requestTags",
+              "in": "query",
+              "description": "Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded).",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": ""
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        },
+        "patch": {
+          "description": "Updates or inserts a document.",
+          "operationId": "firestore.projects.databases.documents.patch",
+          "parameters": [
+            {
+              "name": "currentDocument.exists",
+              "in": "query",
+              "description": "When set to `true`, the target document must exist. When set to `false`, the target document must not exist.",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "currentDocument.updateTime",
+              "in": "query",
+              "description": "When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "mask.fieldPaths",
+              "in": "query",
+              "description": "The list of field paths in the mask. See Document.fields for a field path syntax reference.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "requestOptions.requestTags",
+              "in": "query",
+              "description": "Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded).",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "updateMask.fieldPaths",
+              "in": "query",
+              "description": "The list of field paths in the mask. See Document.fields for a field path syntax reference.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Document"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}": {
+        "get": {
+          "description": "Lists documents.",
+          "operationId": "firestore.projects.databases.documents.listDocuments",
+          "parameters": [
+            {
+              "name": "mask.fieldPaths",
+              "in": "query",
+              "description": "The list of field paths in the mask. See Document.fields for a field path syntax reference.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Optional. The optional ordering of the documents to return. For example: `priority desc, __name__ desc`. This mirrors the `ORDER BY` used in Firestore queries but in a string representation. When absent, documents are ordered based on `__name__ ASC`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "pageSize",
+              "in": "query",
+              "description": "Optional. The maximum number of documents to return in a single response. Firestore may return fewer than this value.",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "pageToken",
+              "in": "query",
+              "description": "Optional. A page token, received from a previous `ListDocuments` response. Provide this to retrieve the subsequent page. When paginating, all other parameters (with the exception of `page_size`) must match the values set in the request that generated the page token.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "description": "Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom`",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "readTime",
+              "in": "query",
+              "description": "Perform the read at the provided time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "recursive",
+              "in": "query",
+              "description": "Optional. If the list should recursively include all documents nested under the parent at any level. If the request specifies a `collection_id`, then the list will include all nested documents in the collection under the parent. This is optional, and when not provided, Firestore will only list documents nested immediately under the parent. Requests with `recursive` may not specify `show_missing`.",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "requestOptions.requestTags",
+              "in": "query",
+              "description": "Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded).",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "showMissing",
+              "in": "query",
+              "description": "If the list should show missing documents. A document is missing if it does not exist, but there are sub-documents nested underneath it. When true, such missing documents will be returned with a key but will not have fields, `create_time`, or `update_time` set. Requests with `show_missing` may not specify `where` or `order_by`.",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "transaction",
+              "in": "query",
+              "description": "Perform the read as part of an already active transaction.",
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListDocumentsResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ],
+          "x-lists": true
+        },
+        "post": {
+          "description": "Creates a new document.",
+          "operationId": "firestore.projects.databases.documents.createDocumentRoot",
+          "parameters": [
+            {
+              "name": "documentId",
+              "in": "query",
+              "description": "The client-assigned document ID to use for this document. Optional. If not specified, an ID will be assigned by the service.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "mask.fieldPaths",
+              "in": "query",
+              "description": "The list of field paths in the mask. See Document.fields for a field path syntax reference.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "requestOptions.requestTags",
+              "in": "query",
+              "description": "Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded).",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Document"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}/{subcollectionId}": {
+        "get": {
+          "description": "Lists documents.",
+          "operationId": "firestore.projects.databases.documents.list",
+          "parameters": [
+            {
+              "name": "mask.fieldPaths",
+              "in": "query",
+              "description": "The list of field paths in the mask. See Document.fields for a field path syntax reference.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Optional. The optional ordering of the documents to return. For example: `priority desc, __name__ desc`. This mirrors the `ORDER BY` used in Firestore queries but in a string representation. When absent, documents are ordered based on `__name__ ASC`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "pageSize",
+              "in": "query",
+              "description": "Optional. The maximum number of documents to return in a single response. Firestore may return fewer than this value.",
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            {
+              "name": "pageToken",
+              "in": "query",
+              "description": "Optional. A page token, received from a previous `ListDocuments` response. Provide this to retrieve the subsequent page. When paginating, all other parameters (with the exception of `page_size`) must match the values set in the request that generated the page token.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "readTime",
+              "in": "query",
+              "description": "Perform the read at the provided time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "recursive",
+              "in": "query",
+              "description": "Optional. If the list should recursively include all documents nested under the parent at any level. If the request specifies a `collection_id`, then the list will include all nested documents in the collection under the parent. This is optional, and when not provided, Firestore will only list documents nested immediately under the parent. Requests with `recursive` may not specify `show_missing`.",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "requestOptions.requestTags",
+              "in": "query",
+              "description": "Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded).",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "showMissing",
+              "in": "query",
+              "description": "If the list should show missing documents. A document is missing if it does not exist, but there are sub-documents nested underneath it. When true, such missing documents will be returned with a key but will not have fields, `create_time`, or `update_time` set. Requests with `show_missing` may not specify `where` or `order_by`.",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "transaction",
+              "in": "query",
+              "description": "Perform the read as part of an already active transaction.",
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "subcollectionId",
+              "in": "path",
+              "required": true,
+              "description": "The id of a collection of that document.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListDocumentsResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ],
+          "x-lists": true
+        },
+        "post": {
+          "description": "Creates a new document.",
+          "operationId": "firestore.projects.databases.documents.createDocument",
+          "parameters": [
+            {
+              "name": "documentId",
+              "in": "query",
+              "description": "The client-assigned document ID to use for this document. Optional. If not specified, an ID will be assigned by the service.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "mask.fieldPaths",
+              "in": "query",
+              "description": "The list of field paths in the mask. See Document.fields for a field path syntax reference.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "requestOptions.requestTags",
+              "in": "query",
+              "description": "Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded).",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            },
+            {
+              "name": "subcollectionId",
+              "in": "path",
+              "required": true,
+              "description": "The id of a collection of that document.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Document"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents:listCollectionIds": {
+        "post": {
+          "description": "Lists all the collection IDs underneath a document.",
+          "operationId": "firestore.projects.databases.documents.listCollectionIdsRoot",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCollectionIdsRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListCollectionIdsResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}:listCollectionIds": {
+        "post": {
+          "description": "Lists all the collection IDs underneath a document.",
+          "operationId": "firestore.projects.databases.documents.listCollectionIds",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCollectionIdsRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListCollectionIdsResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents:partitionQuery": {
+        "post": {
+          "description": "Partitions a query by returning partition cursors that can be used to run the query in parallel. The returned partition cursors are split points that can be used by RunQuery as starting/end points for the query results.",
+          "operationId": "firestore.projects.databases.documents.partitionQueryRoot",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartitionQueryRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PartitionQueryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}:partitionQuery": {
+        "post": {
+          "description": "Partitions a query by returning partition cursors that can be used to run the query in parallel. The returned partition cursors are split points that can be used by RunQuery as starting/end points for the query results.",
+          "operationId": "firestore.projects.databases.documents.partitionQuery",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartitionQueryRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PartitionQueryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents:runAggregationQuery": {
+        "post": {
+          "description": "Runs an aggregation query. Rather than producing Document results like Firestore.RunQuery, this API allows running an aggregation to produce a series of AggregationResult server-side. High-Level Example: ``` -- Return the number of documents in table given a filter. SELECT COUNT(*) FROM ( SELECT * FROM k where a = true ); ```",
+          "operationId": "firestore.projects.databases.documents.runAggregationQueryRoot",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAggregationQueryRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RunAggregationQueryResponse"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}:runAggregationQuery": {
+        "post": {
+          "description": "Runs an aggregation query. Rather than producing Document results like Firestore.RunQuery, this API allows running an aggregation to produce a series of AggregationResult server-side. High-Level Example: ``` -- Return the number of documents in table given a filter. SELECT COUNT(*) FROM ( SELECT * FROM k where a = true ); ```",
+          "operationId": "firestore.projects.databases.documents.runAggregationQuery",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunAggregationQueryRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RunAggregationQueryResponse"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents:runQuery": {
+        "post": {
+          "description": "Runs a query.",
+          "operationId": "firestore.projects.databases.documents.runQueryRoot",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunQueryRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RunQueryResponse"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}:runQuery": {
+        "post": {
+          "description": "Runs a query.",
+          "operationId": "firestore.projects.databases.documents.runQuery",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "database_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "collectionId",
+              "in": "path",
+              "required": true,
+              "description": "A collection id, such as `chatrooms`.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "documentPath",
+              "in": "path",
+              "required": true,
+              "description": "The path below the collection to a document, such as `lobby` or `lobby/messages/1`.",
+              "schema": {
+                "type": "string"
+              },
+              "allowReserved": true
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunQueryRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RunQueryResponse"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
+            {
+              "oauth2": [
+                "https://www.googleapis.com/auth/datastore"
+              ]
+            }
+          ]
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents:batchGet": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/BatchGetDocumentsResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/projects/{project_id}/databases/{database_id}/documents:executePipeline": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ExecutePipelineResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "steps": {
+    "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}": "collection",
+    "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}": "document",
+    "/v1/projects/{project_id}/databases/{database_id}/documents/{collectionId}/{documentPath}/{subcollectionId}": "subcollection"
+  }
+}
