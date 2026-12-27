@@ -340,7 +340,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Delete: HTTP
         "documents"
         \.collectionId
         HTTP.Segments.Reserved<String>()
-        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.DeleteQuery.self).atLeast(1, "requestOptions.requestTags") { $0.requestOptionsRequestTags?.count }
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.DeleteQuery.self).minimum(1, "requestOptions.requestTags") { $0.requestOptionsRequestTags?.count }
     }
 }
 
