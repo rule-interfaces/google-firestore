@@ -35,7 +35,7 @@ import Testing
 
     @Test
     func `a document with fields is made and read back`() throws {
-        let document = Google.Firestore.Document(fields: ["name": .init(stringValue: "Alice"), "age": .init(integerValue: .init(30))])
+        let document = try Google.Firestore.Document(fields: ["name": .init(stringValue: "Alice"), "age": .init(integerValue: .init(30))])
         let again = try Google.Firestore.Document.coder.parse(json: try Google.Firestore.Document.coder.json(document))
         #expect(again == document)
         #expect(again.fields?["age"]?.integerValue?.value == 30)
