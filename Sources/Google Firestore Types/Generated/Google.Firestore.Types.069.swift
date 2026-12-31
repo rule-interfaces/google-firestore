@@ -9,6 +9,7 @@ extension Google.Firestore {
         @Named("structuredQuery")
         public var structuredQuery: Google.Firestore.StructuredQuery?
 
+        @inline(never)
         public init(parent: String? = nil, structuredQuery: Google.Firestore.StructuredQuery? = nil) {
             self.parent = parent
             self.structuredQuery = structuredQuery

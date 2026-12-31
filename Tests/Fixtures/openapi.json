@@ -32,6 +32,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -80,6 +88,14 @@
             "in": "path",
             "description": "Required. The project to clone the database in. Format is `projects/{project_id}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -142,6 +158,14 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -187,6 +211,14 @@
             "in": "path",
             "description": "Required. A parent name of the form `projects/{project_id}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -249,6 +281,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -302,6 +342,14 @@
             "in": "path",
             "description": "Required. A name of the form `projects/{project_id}/databases/{database_id}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -361,6 +409,14 @@
               "type": "string",
               "format": "google-fieldmask"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -417,6 +473,14 @@
             "in": "path",
             "description": "Required. Database to export. Should be of the form: `projects/{project_id}/databases/{database_id}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -479,6 +543,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -527,6 +599,14 @@
             "in": "path",
             "description": "Required. The project to restore the database in. Format is `projects/{project_id}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -589,6 +669,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -634,6 +722,14 @@
             "in": "path",
             "description": "Required. The parent database. Format `projects/{project}/databases/{database}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -701,6 +797,14 @@
             "in": "path",
             "description": "Required. The name of the backup schedule. Format `projects/{project}/databases/{database}/backupSchedules/{backup_schedule}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -817,6 +921,14 @@
               "type": "string",
               "format": "google-fieldmask"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -876,6 +988,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -929,6 +1049,14 @@
             "in": "path",
             "description": "Required. The parent database to create the change stream for. Format is `projects/{project}/databases/{database}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -996,6 +1124,14 @@
             "in": "path",
             "description": "Required. The name of the change stream to retrieve. Format is `projects/{project}/databases/{database}/changeStreams/{change_stream}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1121,6 +1257,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1193,6 +1337,14 @@
             "schema": {
               "type": "string",
               "format": "google-fieldmask"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -1286,6 +1438,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1369,6 +1529,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1422,6 +1590,14 @@
             "in": "path",
             "description": "Required. A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1497,6 +1673,14 @@
             "in": "path",
             "description": "Required. A name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1606,6 +1790,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1662,6 +1854,14 @@
             "in": "path",
             "description": "Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1724,6 +1924,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1780,6 +1988,14 @@
             "in": "path",
             "description": "Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -1889,6 +2105,14 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2005,6 +2229,14 @@
             "schema": {
               "type": "string",
               "format": "byte"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2206,6 +2438,14 @@
                 "type": "string"
               }
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -2262,6 +2502,14 @@
             "in": "path",
             "description": "Required. Database identifier, in the form `projects/{project}/databases/{database}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -2431,6 +2679,14 @@
               "type": "string",
               "format": "byte"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2495,6 +2751,14 @@
             "description": "Required. The parent document. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` Use `projects/{project_id}/databases/{database_id}/documents` to list top-level collections.",
             "required": true,
             "allowReserved": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -2647,6 +2911,14 @@
               "type": "string",
               "format": "byte"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2694,6 +2966,14 @@
             "in": "path",
             "description": "Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -2770,6 +3050,14 @@
             "description": "Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents`. Document resource names are not supported; only database resource names can be specified.",
             "required": true,
             "allowReserved": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -2901,6 +3189,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -2977,6 +3273,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3033,6 +3337,14 @@
             "in": "path",
             "description": "Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. This is only required in the first message.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3160,6 +3472,14 @@
             "in": "path",
             "description": "The name of the operation resource.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3294,6 +3614,14 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3341,6 +3669,14 @@
             "in": "path",
             "description": "Required. A parent database name of the form `projects/{project_id}/databases/{database_id}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3397,6 +3733,14 @@
             "name": "userCredsId",
             "in": "query",
             "description": "Required. The ID to use for the user creds, which will become the final component of the user creds's resource name. This value should be 4-63 characters. Valid characters are /a-z-/ with first character a letter and the last a letter or a number. Must not be UUID-like /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3464,6 +3808,14 @@
             "in": "path",
             "description": "Required. A name of the form `projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3573,6 +3925,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3637,6 +3997,14 @@
             "in": "path",
             "description": "Required. A name of the form `projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}`",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3707,6 +4075,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -3763,6 +4139,14 @@
             "in": "path",
             "description": "Resource name for the location.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -3844,6 +4228,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3899,6 +4291,14 @@
             "in": "path",
             "description": "Required. Name of the backup to fetch. Format is `projects/{project}/locations/{location}/backups/{backup}`.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }
@@ -4005,6 +4405,14 @@
             "in": "path",
             "description": "Required. The location to list backups from. Format is `projects/{project}/locations/{location}`. Use `{location} = '-'` to list backups from all locations for the given project. This allows listing backups from a single location or from all locations.",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Selector specifying which fields to include in a partial response.",
             "schema": {
               "type": "string"
             }

@@ -17,6 +17,7 @@ extension Google.Firestore.Path.Project.Database {
 
 extension Google.Firestore.Path.Project.Database.Documents {
     public func batchGet(
+        fields: String? = nil,
         documents: [String]? = nil,
         mask: Google.Firestore.DocumentMask? = nil,
         newTransaction: Google.Firestore.TransactionOptions? = nil,
@@ -27,6 +28,7 @@ extension Google.Firestore.Path.Project.Database.Documents {
         try await self.contract.projects.databases.documents.batchGet(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchGetQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchGet(
                 documents: documents,
                 mask: mask,
@@ -39,6 +41,7 @@ extension Google.Firestore.Path.Project.Database.Documents {
     }
 
     public func batchWrite(
+        fields: String? = nil,
         labels: [String: String]? = nil,
         requestOptions: Google.Firestore.RequestOptions? = nil,
         writes: [Google.Firestore.Write]? = nil
@@ -46,22 +49,26 @@ extension Google.Firestore.Path.Project.Database.Documents {
         try await self.contract.projects.databases.documents.batchWrite(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchWriteQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchWrite(labels: labels, requestOptions: requestOptions, writes: writes)
         )
     }
 
     public func beginTransaction(
+        fields: String? = nil,
         options: Google.Firestore.TransactionOptions? = nil,
         requestOptions: Google.Firestore.RequestOptions? = nil
     ) async throws(Google.Firestore.Failure) -> Google.Firestore.BeginTransactionResponse {
         try await self.contract.projects.databases.documents.beginTransaction(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BeginTransactionQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BeginTransaction(options: options, requestOptions: requestOptions)
         )
     }
 
     public func commit(
+        fields: String? = nil,
         requestOptions: Google.Firestore.RequestOptions? = nil,
         transaction: IETF.RFC.`4648`.Base64.Bytes? = nil,
         writes: [Google.Firestore.Write]? = nil
@@ -69,11 +76,13 @@ extension Google.Firestore.Path.Project.Database.Documents {
         try await self.contract.projects.databases.documents.commit(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.CommitQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Commit(requestOptions: requestOptions, transaction: transaction, writes: writes)
         )
     }
 
     public func executePipeline(
+        fields: String? = nil,
         autoCommitTransaction: Bool? = nil,
         newTransaction: Google.Firestore.TransactionOptions? = nil,
         readTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
@@ -84,6 +93,7 @@ extension Google.Firestore.Path.Project.Database.Documents {
         try await self.contract.projects.databases.documents.executePipeline(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ExecutePipelineQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ExecutePipeline(
                 autoCommitTransaction: autoCommitTransaction,
                 newTransaction: newTransaction,
@@ -96,6 +106,7 @@ extension Google.Firestore.Path.Project.Database.Documents {
     }
 
     public func listen(
+        fields: String? = nil,
         addTarget: Google.Firestore.Target? = nil,
         labels: [String: String]? = nil,
         removeTarget: Int32? = nil,
@@ -104,6 +115,7 @@ extension Google.Firestore.Path.Project.Database.Documents {
         try await self.contract.projects.databases.documents.listen(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ListenQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Listen(addTarget: addTarget, labels: labels, removeTarget: removeTarget, requestOptions: requestOptions)
         )
     }
@@ -117,6 +129,7 @@ extension Google.Firestore.Path.Project.Database.Documents {
     }
 
     public func write(
+        fields: String? = nil,
         labels: [String: String]? = nil,
         requestOptions: Google.Firestore.RequestOptions? = nil,
         streamId: String? = nil,
@@ -126,6 +139,7 @@ extension Google.Firestore.Path.Project.Database.Documents {
         try await self.contract.projects.databases.documents.write(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.WriteQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Write(labels: labels, requestOptions: requestOptions, streamId: streamId, streamToken: streamToken, writes: writes)
         )
     }

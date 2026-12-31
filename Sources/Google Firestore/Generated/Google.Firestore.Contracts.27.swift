@@ -16,8 +16,13 @@ extension Google.Firestore.Path.Project.Database {
 }
 
 extension Google.Firestore.Path.Project.Database.ChangeStream {
-    public func get() async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ChangeStream {
-        try await self.contract.projects.databases.changeStreams.get(projectId: self.projectId, databaseId: self.databaseId, changeStreamId: self.changeStreamId)
+    public func get(fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ChangeStream {
+        try await self.contract.projects.databases.changeStreams.get(
+            projectId: self.projectId,
+            databaseId: self.databaseId,
+            changeStreamId: self.changeStreamId,
+            GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete(etag: String? = nil) async throws(Google.Firestore.Failure) {

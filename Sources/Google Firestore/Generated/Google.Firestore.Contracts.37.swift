@@ -15,23 +15,37 @@ extension Google.Firestore.Path.Project.Database {
 }
 
 extension Google.Firestore.Path.Project.Database.UserCred {
-    public func get() async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
-        try await self.contract.projects.databases.userCreds.get(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId)
+    public func get(fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
+        try await self.contract.projects.databases.userCreds.get(
+            projectId: self.projectId,
+            databaseId: self.databaseId,
+            userCredId: self.userCredId,
+            GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.Firestore.Failure) {
         try await self.contract.projects.databases.userCreds.delete(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId)
     }
 
-    public func disable(_ request: JSON) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
-        try await self.contract.projects.databases.userCreds.disable(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId, request)
+    public func disable(
+        _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.DisableQuery,
+        _ request: JSON
+    ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
+        try await self.contract.projects.databases.userCreds.disable(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId, query, request)
     }
 
-    public func enable(_ request: JSON) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
-        try await self.contract.projects.databases.userCreds.enable(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId, request)
+    public func enable(
+        _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.EnableQuery,
+        _ request: JSON
+    ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
+        try await self.contract.projects.databases.userCreds.enable(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId, query, request)
     }
 
-    public func resetPassword(_ request: JSON) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
-        try await self.contract.projects.databases.userCreds.resetPassword(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId, request)
+    public func resetPassword(
+        _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.ResetPasswordQuery,
+        _ request: JSON
+    ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds {
+        try await self.contract.projects.databases.userCreds.resetPassword(projectId: self.projectId, databaseId: self.databaseId, userCredId: self.userCredId, query, request)
     }
 }

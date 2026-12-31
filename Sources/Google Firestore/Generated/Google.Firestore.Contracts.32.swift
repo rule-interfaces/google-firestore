@@ -17,12 +17,13 @@ extension Google.Firestore.Path.Project.Database.CollectionGroup {
 }
 
 extension Google.Firestore.Path.Project.Database.CollectionGroup.Index {
-    public func get() async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Index {
+    public func get(fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Index {
         try await self.contract.projects.databases.collectionGroups.indexes.get(
             projectId: self.projectId,
             databaseId: self.databaseId,
             collectionGroupId: self.collectionGroupId,
-            indexId: self.indexId
+            indexId: self.indexId,
+            GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request.GetQuery(fields: fields)
         )
     }
 

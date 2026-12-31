@@ -17,6 +17,7 @@ extension Google.Firestore {
         @Named("setToServerValue")
         public var setToServerValue: Google.Firestore.FieldTransform.SetToServerValue?
 
+        @inline(never)
         public init(
             appendMissingElements: Google.Firestore.ArrayValue? = nil,
             fieldPath: String? = nil,

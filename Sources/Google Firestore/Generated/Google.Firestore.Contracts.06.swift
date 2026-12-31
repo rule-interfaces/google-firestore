@@ -54,26 +54,31 @@ extension GoogleFirestoreContracts.API.Projects.Databases {
             func batchGet(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchGetQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchGet
             ) async throws(Google.Firestore.Failure) -> [Google.Firestore.BatchGetDocumentsResponse]
             func batchWrite(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchWriteQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchWrite
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.BatchWriteResponse
             func beginTransaction(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BeginTransactionQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BeginTransaction
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.BeginTransactionResponse
             func commit(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.CommitQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Commit
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.CommitResponse
             func executePipeline(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ExecutePipelineQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ExecutePipeline
             ) async throws(Google.Firestore.Failure) -> [Google.Firestore.ExecutePipelineResponse]
             func list(
@@ -92,12 +97,14 @@ extension GoogleFirestoreContracts.API.Projects.Databases {
             func listen(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ListenQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Listen
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.ListenResponse
             func rollback(projectId: String, databaseId: String, _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Rollback) async throws(Google.Firestore.Failure)
             func write(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.WriteQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Write
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.WriteResponse
             func get(
@@ -174,6 +181,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.BatchGet: HT
         "databases"
         \.databaseId
         "documents:batchGet"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchGetQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchGet.self)
     }
 }
@@ -187,6 +195,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.BatchWrite: 
         "databases"
         \.databaseId
         "documents:batchWrite"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchWriteQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BatchWrite.self)
     }
 }
@@ -200,6 +209,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.BeginTransac
         "databases"
         \.databaseId
         "documents:beginTransaction"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BeginTransactionQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.BeginTransaction.self)
     }
 }
@@ -213,6 +223,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Commit: HTTP
         "databases"
         \.databaseId
         "documents:commit"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.CommitQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Commit.self)
     }
 }
@@ -226,6 +237,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.ExecutePipel
         "databases"
         \.databaseId
         "documents:executePipeline"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ExecutePipelineQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ExecutePipeline.self)
     }
 }
@@ -268,6 +280,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Listen: HTTP
         "databases"
         \.databaseId
         "documents:listen"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.ListenQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Listen.self)
     }
 }
@@ -294,6 +307,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Write: HTTP.
         "databases"
         \.databaseId
         "documents:write"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.WriteQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Write.self)
     }
 }
@@ -494,6 +508,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents {
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchGetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BatchGet: Hashable, Sendable, JSON.Coded {
         public var documents: [String]?
@@ -525,6 +550,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BatchWriteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BatchWrite: Hashable, Sendable, JSON.Coded {
         public var labels: [String: String]?
@@ -536,6 +572,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
             self.labels = labels
             self.requestOptions = requestOptions
             self.writes = writes
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BeginTransactionQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -555,6 +602,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CommitQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Commit: Hashable, Sendable, JSON.Coded {
         @Named("requestOptions")
@@ -566,6 +624,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
             self.requestOptions = requestOptions
             self.transaction = transaction
             self.writes = writes
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExecutePipelineQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -690,6 +759,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListenQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Listen: Hashable, Sendable, JSON.Coded {
         @Named("addTarget")
@@ -700,6 +780,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         @Named("requestOptions")
         public var requestOptions: Google.Firestore.RequestOptions?
 
+        @inline(never)
         public init(addTarget: Google.Firestore.Target? = nil, labels: [String: String]? = nil, removeTarget: Int32? = nil, requestOptions: Google.Firestore.RequestOptions? = nil) {
             self.addTarget = addTarget
             self.labels = labels
@@ -719,6 +800,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         public init(transaction: IETF.RFC.`4648`.Base64.Bytes, requestOptions: Google.Firestore.RequestOptions? = nil) {
             self.transaction = transaction
             self.requestOptions = requestOptions
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct WriteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -992,6 +1084,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         @Named("structuredQuery")
         public var structuredQuery: Google.Firestore.StructuredQuery?
 
+        @inline(never)
         public init(
             pageSize: Int32? = nil,
             pageToken: String? = nil,
@@ -1026,6 +1119,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         @Named("structuredQuery")
         public var structuredQuery: Google.Firestore.StructuredQuery?
 
+        @inline(never)
         public init(
             pageSize: Int32? = nil,
             pageToken: String? = nil,
@@ -1059,6 +1153,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         public var structuredAggregationQuery: Google.Firestore.StructuredAggregationQuery?
         public var transaction: IETF.RFC.`4648`.Base64.Bytes?
 
+        @inline(never)
         public init(
             explainOptions: Google.Firestore.ExplainOptions? = nil,
             newTransaction: Google.Firestore.TransactionOptions? = nil,
@@ -1092,6 +1187,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         public var structuredAggregationQuery: Google.Firestore.StructuredAggregationQuery?
         public var transaction: IETF.RFC.`4648`.Base64.Bytes?
 
+        @inline(never)
         public init(
             explainOptions: Google.Firestore.ExplainOptions? = nil,
             newTransaction: Google.Firestore.TransactionOptions? = nil,
@@ -1125,6 +1221,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         public var structuredQuery: Google.Firestore.StructuredQuery?
         public var transaction: IETF.RFC.`4648`.Base64.Bytes?
 
+        @inline(never)
         public init(
             explainOptions: Google.Firestore.ExplainOptions? = nil,
             newTransaction: Google.Firestore.TransactionOptions? = nil,
@@ -1158,6 +1255,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Documents.Request {
         public var structuredQuery: Google.Firestore.StructuredQuery?
         public var transaction: IETF.RFC.`4648`.Base64.Bytes?
 
+        @inline(never)
         public init(
             explainOptions: Google.Firestore.ExplainOptions? = nil,
             newTransaction: Google.Firestore.TransactionOptions? = nil,

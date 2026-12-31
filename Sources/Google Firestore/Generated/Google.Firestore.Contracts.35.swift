@@ -53,8 +53,13 @@ extension Google.Firestore.Path.Project.Database.Subcollection {
     }
 
     public func update(
-        _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathSubcollectionIdQuery,
-        _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathSubcollectionId
+        documentId: String? = nil,
+        maskFieldPaths: [String]? = nil,
+        requestOptionsRequestTags: [String]? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        fields: [String: Google.Firestore.Value]? = nil,
+        name: String? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Google.Firestore.Failure) -> Google.Firestore.Document {
         try await self.contract.projects.databases.documents.update(
             projectId: self.projectId,
@@ -62,8 +67,17 @@ extension Google.Firestore.Path.Project.Database.Subcollection {
             collectionId: self.collectionId,
             documentPath: self.documentPath,
             subcollectionId: self.subcollectionId,
-            query,
-            request
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathSubcollectionIdQuery(
+                documentId: documentId,
+                maskFieldPaths: maskFieldPaths,
+                requestOptionsRequestTags: requestOptionsRequestTags
+            ),
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathSubcollectionId(
+                createTime: createTime,
+                fields: fields,
+                name: name,
+                updateTime: updateTime
+            )
         )
     }
 }

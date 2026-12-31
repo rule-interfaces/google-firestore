@@ -27,7 +27,7 @@
             let client = try Google.Firestore.client(access: access, over: network)
 
             let reply = try await Google.Firestore.Path(Google.Firestore.API(over: client)).project("p").database("d").collection("users")
-                .create(.init(documentId: "alice"), .init(fields: ["name": .init(stringValue: "Alice")]))
+                .create(documentId: "alice", fields: ["name": .init(stringValue: "Alice")])
 
             #expect(reply.name == "projects/p/databases/d/documents/users/alice")
             #expect(asked.withLock { $0.count } == 1)

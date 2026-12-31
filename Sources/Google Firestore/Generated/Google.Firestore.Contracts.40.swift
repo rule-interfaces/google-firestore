@@ -14,8 +14,13 @@ extension Google.Firestore.Path.Project.Location {
 }
 
 extension Google.Firestore.Path.Project.Location.Backup {
-    public func get() async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Backup {
-        try await self.contract.projects.locations.backups.get(projectId: self.projectId, locationId: self.locationId, backupId: self.backupId)
+    public func get(fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Backup {
+        try await self.contract.projects.locations.backups.get(
+            projectId: self.projectId,
+            locationId: self.locationId,
+            backupId: self.backupId,
+            GoogleFirestoreContracts.API.Projects.Locations.Backups.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.Firestore.Failure) {

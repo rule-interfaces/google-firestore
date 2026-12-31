@@ -22,14 +22,23 @@ extension GoogleFirestoreContracts.API.Projects.Databases {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct ChangeStreams: ChangeStreams.Interface, Sendable {
         public protocol Interface {
-            func list(projectId: String, databaseId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListChangeStreamsResponse
+            func list(
+                projectId: String,
+                databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request.ListQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListChangeStreamsResponse
             func create(
                 projectId: String,
                 databaseId: String,
                 _ query: GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request.CreateQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request.Create
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ChangeStream
-            func get(projectId: String, databaseId: String, changeStreamId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ChangeStream
+            func get(
+                projectId: String,
+                databaseId: String,
+                changeStreamId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ChangeStream
             func delete(
                 projectId: String,
                 databaseId: String,
@@ -51,6 +60,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.List: HT
         "databases"
         \.databaseId
         "changeStreams"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request.ListQuery.self)
     }
 }
 
@@ -78,6 +88,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Get: HTT
         \.databaseId
         "changeStreams"
         \.changeStreamId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request.GetQuery.self)
     }
 }
 
@@ -101,12 +112,25 @@ extension GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams {
 
 extension GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("changeStreamId")
         public var changeStreamId: String?
+        public var fields: String?
 
-        public init(changeStreamId: String? = nil) {
+        public init(changeStreamId: String? = nil, fields: String? = nil) {
             self.changeStreamId = changeStreamId
+            self.fields = fields
         }
     }
 }
@@ -147,6 +171,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request 
             self.retentionPeriod = retentionPeriod
             self.startTime = startTime
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.ChangeStreams.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

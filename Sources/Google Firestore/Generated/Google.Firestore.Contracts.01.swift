@@ -22,13 +22,23 @@ extension GoogleFirestoreContracts.API.Projects.Databases {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct BackupSchedules: BackupSchedules.Interface, Sendable {
         public protocol Interface {
-            func list(projectId: String, databaseId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListBackupSchedulesResponse
+            func list(
+                projectId: String,
+                databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.ListQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListBackupSchedulesResponse
             func create(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.CreateQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.Create
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1BackupSchedule
-            func get(projectId: String, databaseId: String, backupScheduleId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1BackupSchedule
+            func get(
+                projectId: String,
+                databaseId: String,
+                backupScheduleId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1BackupSchedule
             func update(
                 projectId: String,
                 databaseId: String,
@@ -52,6 +62,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.List: 
         "databases"
         \.databaseId
         "backupSchedules"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.ListQuery.self)
     }
 }
 
@@ -64,6 +75,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Create
         "databases"
         \.databaseId
         "backupSchedules"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.CreateQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.Create.self)
     }
 }
@@ -78,6 +90,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Get: H
         \.databaseId
         "backupSchedules"
         \.backupScheduleId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.GetQuery.self)
     }
 }
 
@@ -114,6 +127,28 @@ extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules {
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         @Named("createTime")
@@ -147,12 +182,25 @@ extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Reques
 
 extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }

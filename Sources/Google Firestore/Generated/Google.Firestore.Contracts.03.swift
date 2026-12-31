@@ -19,7 +19,13 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Fields: Fields.Interface, Sendable {
         public protocol Interface {
-            func get(projectId: String, databaseId: String, collectionGroupId: String, fieldId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Field
+            func get(
+                projectId: String,
+                databaseId: String,
+                collectionGroupId: String,
+                fieldId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Field
             func update(
                 projectId: String,
                 databaseId: String,
@@ -52,6 +58,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Field
         \.collectionGroupId
         "fields"
         \.fieldId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.GetQuery.self)
     }
 }
 
@@ -93,12 +100,25 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Field
 
 extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -128,11 +148,13 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Field
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
         }
     }
 }

@@ -14,12 +14,17 @@ extension Google.Firestore.Path.Project.Database.CollectionGroup {
 }
 
 extension Google.Firestore.Path.Project.Database.CollectionGroup.Fields {
-    public func list(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListFieldsResponse {
+    public func list(
+        filter: String? = nil,
+        pageSize: Int32? = nil,
+        pageToken: String? = nil,
+        fields: String? = nil
+    ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListFieldsResponse {
         try await self.contract.projects.databases.collectionGroups.fields.list(
             projectId: self.projectId,
             databaseId: self.databaseId,
             collectionGroupId: self.collectionGroupId,
-            GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

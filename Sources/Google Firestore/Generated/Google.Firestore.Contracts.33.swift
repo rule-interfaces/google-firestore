@@ -49,9 +49,20 @@ extension Google.Firestore.Path.Project.Database.Collection {
     }
 
     public func create(
-        _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.CreateQuery,
-        _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Create
+        documentId: String? = nil,
+        maskFieldPaths: [String]? = nil,
+        requestOptionsRequestTags: [String]? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        fields: [String: Google.Firestore.Value]? = nil,
+        name: String? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Google.Firestore.Failure) -> Google.Firestore.Document {
-        try await self.contract.projects.databases.documents.create(projectId: self.projectId, databaseId: self.databaseId, collectionId: self.collectionId, query, request)
+        try await self.contract.projects.databases.documents.create(
+            projectId: self.projectId,
+            databaseId: self.databaseId,
+            collectionId: self.collectionId,
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.CreateQuery(documentId: documentId, maskFieldPaths: maskFieldPaths, requestOptionsRequestTags: requestOptionsRequestTags),
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.Create(createTime: createTime, fields: fields, name: name, updateTime: updateTime)
+        )
     }
 }

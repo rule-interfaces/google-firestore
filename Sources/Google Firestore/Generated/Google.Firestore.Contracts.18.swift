@@ -16,11 +16,12 @@ extension Google.Firestore.Path.Project.Locations {
         extraLocationTypes: [String]? = nil,
         filter: String? = nil,
         pageSize: Int32? = nil,
-        pageToken: String? = nil
+        pageToken: String? = nil,
+        fields: String? = nil
     ) async throws(Google.Firestore.Failure) -> Google.Firestore.ListLocationsResponse {
         try await self.contract.projects.locations.list(
             projectId: self.projectId,
-            GoogleFirestoreContracts.API.Projects.Locations.Request.ListQuery(extraLocationTypes: extraLocationTypes, filter: filter, pageSize: pageSize, pageToken: pageToken)
+            GoogleFirestoreContracts.API.Projects.Locations.Request.ListQuery(extraLocationTypes: extraLocationTypes, filter: filter, pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

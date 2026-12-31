@@ -32,20 +32,24 @@ extension GoogleFirestoreContracts.API.Projects {
             func bulkDeleteDocuments(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Request.BulkDeleteDocumentsQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Request.BulkDeleteDocuments
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
             func exportDocuments(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Request.ExportDocumentsQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Request.ExportDocuments
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
             func importDocuments(
                 projectId: String,
                 databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Request.ImportDocumentsQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Request.ImportDocuments
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
             func clone(
                 projectId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Request.CloneQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Request.Clone
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
             func list(
@@ -57,7 +61,11 @@ extension GoogleFirestoreContracts.API.Projects {
                 _ query: GoogleFirestoreContracts.API.Projects.Databases.Request.CreateQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Request.Create
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
-            func get(projectId: String, databaseId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Database
+            func get(
+                projectId: String,
+                databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Database
             func update(
                 projectId: String,
                 databaseId: String,
@@ -71,6 +79,7 @@ extension GoogleFirestoreContracts.API.Projects {
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
             func restore(
                 projectId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Request.RestoreQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.Request.Restore
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
         }
@@ -87,6 +96,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.BulkDeleteDocuments: H
         \.projectId
         "databases"
         HTTP.Segment.Value<String>(ending: ":bulkDeleteDocuments")
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Request.BulkDeleteDocumentsQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Request.BulkDeleteDocuments.self)
     }
 }
@@ -98,6 +108,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Clone: HTTP.Operation 
         "v1/projects"
         \.projectId
         "databases:clone"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Request.CloneQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Request.Clone.self)
     }
 }
@@ -133,6 +144,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Get: HTTP.Operation {
         \.projectId
         "databases"
         \.databaseId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Request.GetQuery.self)
     }
 }
 
@@ -169,6 +181,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.ExportDocuments: HTTP.
         \.projectId
         "databases"
         HTTP.Segment.Value<String>(ending: ":exportDocuments")
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Request.ExportDocumentsQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Request.ExportDocuments.self)
     }
 }
@@ -181,6 +194,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.ImportDocuments: HTTP.
         \.projectId
         "databases"
         HTTP.Segment.Value<String>(ending: ":importDocuments")
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Request.ImportDocumentsQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Request.ImportDocuments.self)
     }
 }
@@ -192,12 +206,24 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Restore: HTTP.Operatio
         "v1/projects"
         \.projectId
         "databases:restore"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Request.RestoreQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.Request.Restore.self)
     }
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases {
     public enum Request {}
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BulkDeleteDocumentsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Request {
@@ -211,6 +237,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Request {
         public init(collectionIds: [String]? = nil, namespaceIds: [String]? = nil) {
             self.collectionIds = collectionIds
             self.namespaceIds = namespaceIds
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CloneQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -245,9 +282,11 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Request {
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         @Named("showDeleted")
         public var showDeleted: Bool?
+        public var fields: String?
 
-        public init(showDeleted: Bool? = nil) {
+        public init(showDeleted: Bool? = nil, fields: String? = nil) {
             self.showDeleted = showDeleted
+            self.fields = fields
         }
     }
 }
@@ -257,9 +296,11 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("databaseId")
         public var databaseId: String?
+        public var fields: String?
 
-        public init(databaseId: String? = nil) {
+        public init(databaseId: String? = nil, fields: String? = nil) {
             self.databaseId = databaseId
+            self.fields = fields
         }
     }
 }
@@ -367,12 +408,25 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Request {
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("updateMask")
         public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>?
+        public var fields: String?
 
-        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil) {
+        public init(updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil, fields: String? = nil) {
             self.updateMask = updateMask
+            self.fields = fields
         }
     }
 }
@@ -482,9 +536,22 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var etag: String?
+        public var fields: String?
 
-        public init(etag: String? = nil) {
+        public init(etag: String? = nil, fields: String? = nil) {
             self.etag = etag
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExportDocumentsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -511,6 +578,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Request {
 }
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ImportDocumentsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ImportDocuments: Hashable, Sendable, JSON.Coded {
         @Named("collectionIds")
@@ -524,6 +602,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Request {
             self.collectionIds = collectionIds
             self.inputUriPrefix = inputUriPrefix
             self.namespaceIds = namespaceIds
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RestoreQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

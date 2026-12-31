@@ -25,9 +25,16 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups {
                 projectId: String,
                 databaseId: String,
                 collectionGroupId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request.CreateQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request.Create
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
-            func get(projectId: String, databaseId: String, collectionGroupId: String, indexId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Index
+            func get(
+                projectId: String,
+                databaseId: String,
+                collectionGroupId: String,
+                indexId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Index
             func delete(projectId: String, databaseId: String, collectionGroupId: String, indexId: String) async throws(Google.Firestore.Failure)
         }
     }
@@ -61,6 +68,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Index
         "collectionGroups"
         \.collectionGroupId
         "indexes"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request.CreateQuery.self)
         HTTP.Body.json(GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request.Create.self)
     }
 }
@@ -77,6 +85,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Index
         \.collectionGroupId
         "indexes"
         \.indexId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request.GetQuery.self)
     }
 }
 
@@ -107,11 +116,24 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Index
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -156,6 +178,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Index
             self.shardCount = shardCount
             self.state = state
             self.unique = unique
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Indexes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

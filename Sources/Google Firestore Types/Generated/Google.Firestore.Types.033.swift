@@ -19,6 +19,7 @@ extension Google.Firestore {
         public var startAt: Google.Firestore.Cursor?
         public var `where`: Google.Firestore.Filter?
 
+        @inline(never)
         public init(
             endAt: Google.Firestore.Cursor? = nil,
             findNearest: Google.Firestore.FindNearest? = nil,

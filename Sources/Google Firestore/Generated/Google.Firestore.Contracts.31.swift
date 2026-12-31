@@ -1,4 +1,7 @@
+public import Coder
 public import Google_Firestore_Types
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
 
 extension Google.Firestore.Path.Project.Database.CollectionGroup {
     public struct Field: Sendable {
@@ -17,21 +20,30 @@ extension Google.Firestore.Path.Project.Database.CollectionGroup {
 }
 
 extension Google.Firestore.Path.Project.Database.CollectionGroup.Field {
-    public func get() async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Field {
-        try await self.contract.projects.databases.collectionGroups.fields.get(projectId: self.projectId, databaseId: self.databaseId, collectionGroupId: self.collectionGroupId, fieldId: self.fieldId)
+    public func get(fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Field {
+        try await self.contract.projects.databases.collectionGroups.fields.get(
+            projectId: self.projectId,
+            databaseId: self.databaseId,
+            collectionGroupId: self.collectionGroupId,
+            fieldId: self.fieldId,
+            GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.GetQuery(fields: fields)
+        )
     }
 
     public func update(
-        _ query: GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.UpdateQuery,
-        _ request: GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.Update
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>? = nil,
+        fields: String? = nil,
+        indexConfig: Google.Firestore.GoogleFirestoreAdminV1IndexConfig? = nil,
+        name: String? = nil,
+        ttlConfig: Google.Firestore.GoogleFirestoreAdminV1TtlConfig? = nil
     ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation {
         try await self.contract.projects.databases.collectionGroups.fields.update(
             projectId: self.projectId,
             databaseId: self.databaseId,
             collectionGroupId: self.collectionGroupId,
             fieldId: self.fieldId,
-            query,
-            request
+            GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.UpdateQuery(updateMask: updateMask, fields: fields),
+            GoogleFirestoreContracts.API.Projects.Databases.CollectionGroups.Fields.Request.Update(indexConfig: indexConfig, name: name, ttlConfig: ttlConfig)
         )
     }
 }

@@ -21,8 +21,13 @@ extension Google.Firestore.Path.Project.Database.Operation {
         try await self.contract.projects.databases.operations.cancel(projectId: self.projectId, databaseId: self.databaseId, operationId: self.operationId, request)
     }
 
-    public func get() async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation {
-        try await self.contract.projects.databases.operations.get(projectId: self.projectId, databaseId: self.databaseId, operationId: self.operationId)
+    public func get(fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation {
+        try await self.contract.projects.databases.operations.get(
+            projectId: self.projectId,
+            databaseId: self.databaseId,
+            operationId: self.operationId,
+            GoogleFirestoreContracts.API.Projects.Databases.Operations.Request.GetQuery(fields: fields)
+        )
     }
 
     public func delete() async throws(Google.Firestore.Failure) {

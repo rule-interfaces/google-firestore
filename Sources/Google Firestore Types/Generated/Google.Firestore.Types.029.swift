@@ -22,6 +22,7 @@ extension Google.Firestore {
         @Named("targetId")
         public var targetId: Int32?
 
+        @inline(never)
         public init(
             documents: Google.Firestore.DocumentsTarget? = nil,
             expectedCount: Int32? = nil,

@@ -41,16 +41,34 @@ extension Google.Firestore.Path.Project.Database.Document {
     }
 
     public func update(
-        _ query: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathQuery2,
-        _ request: GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathQuery
+        currentDocumentExists: Bool? = nil,
+        currentDocumentUpdateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        maskFieldPaths: [String]? = nil,
+        requestOptionsRequestTags: [String]? = nil,
+        updateMaskFieldPaths: [String]? = nil,
+        createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        fields: [String: Google.Firestore.Value]? = nil,
+        name: String? = nil,
+        updateTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
     ) async throws(Google.Firestore.Failure) -> Google.Firestore.Document {
         try await self.contract.projects.databases.documents.update(
             projectId: self.projectId,
             databaseId: self.databaseId,
             collectionId: self.collectionId,
             documentPath: self.documentPath,
-            query,
-            request
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathQuery2(
+                currentDocumentExists: currentDocumentExists,
+                currentDocumentUpdateTime: currentDocumentUpdateTime,
+                maskFieldPaths: maskFieldPaths,
+                requestOptionsRequestTags: requestOptionsRequestTags,
+                updateMaskFieldPaths: updateMaskFieldPaths
+            ),
+            GoogleFirestoreContracts.API.Projects.Databases.Documents.Request.UpdateProjectIdDatabaseIdCollectionIdDocumentPathQuery(
+                createTime: createTime,
+                fields: fields,
+                name: name,
+                updateTime: updateTime
+            )
         )
     }
 

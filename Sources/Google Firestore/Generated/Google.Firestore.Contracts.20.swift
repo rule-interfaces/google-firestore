@@ -17,11 +17,16 @@ extension Google.Firestore.Path.Project.Database {
 }
 
 extension Google.Firestore.Path.Project.Database.BackupSchedules {
-    public func list() async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListBackupSchedulesResponse {
-        try await self.contract.projects.databases.backupSchedules.list(projectId: self.projectId, databaseId: self.databaseId)
+    public func list(fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListBackupSchedulesResponse {
+        try await self.contract.projects.databases.backupSchedules.list(
+            projectId: self.projectId,
+            databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.ListQuery(fields: fields)
+        )
     }
 
     public func create(
+        fields: String? = nil,
         createTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         dailyRecurrence: JSON? = nil,
         name: String? = nil,
@@ -32,6 +37,7 @@ extension Google.Firestore.Path.Project.Database.BackupSchedules {
         try await self.contract.projects.databases.backupSchedules.create(
             projectId: self.projectId,
             databaseId: self.databaseId,
+            GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.CreateQuery(fields: fields),
             GoogleFirestoreContracts.API.Projects.Databases.BackupSchedules.Request.Create(
                 createTime: createTime,
                 dailyRecurrence: dailyRecurrence,

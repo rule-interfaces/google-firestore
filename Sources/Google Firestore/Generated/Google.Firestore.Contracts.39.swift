@@ -13,11 +13,11 @@ extension Google.Firestore.Path.Project.Location {
 }
 
 extension Google.Firestore.Path.Project.Location.Backups {
-    public func list(filter: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListBackupsResponse {
+    public func list(filter: String? = nil, fields: String? = nil) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListBackupsResponse {
         try await self.contract.projects.locations.backups.list(
             projectId: self.projectId,
             locationId: self.locationId,
-            GoogleFirestoreContracts.API.Projects.Locations.Backups.Request.ListQuery(filter: filter)
+            GoogleFirestoreContracts.API.Projects.Locations.Backups.Request.ListQuery(filter: filter, fields: fields)
         )
     }
 }

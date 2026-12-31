@@ -13,7 +13,12 @@ extension GoogleFirestoreContracts.API.Projects.Locations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Backups: Backups.Interface, Sendable {
         public protocol Interface {
-            func get(projectId: String, locationId: String, backupId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Backup
+            func get(
+                projectId: String,
+                locationId: String,
+                backupId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Locations.Backups.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1Backup
             func delete(projectId: String, locationId: String, backupId: String) async throws(Google.Firestore.Failure)
             func list(
                 projectId: String,
@@ -36,6 +41,7 @@ extension GoogleFirestoreContracts.API.Projects.Locations.Backups.Get: HTTP.Oper
         \.locationId
         "backups"
         \.backupId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Locations.Backups.Request.GetQuery.self)
     }
 }
 
@@ -71,11 +77,24 @@ extension GoogleFirestoreContracts.API.Projects.Locations.Backups {
 
 extension GoogleFirestoreContracts.API.Projects.Locations.Backups.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Locations.Backups.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
+        public var fields: String?
 
-        public init(filter: String? = nil) {
+        public init(filter: String? = nil, fields: String? = nil) {
             self.filter = filter
+            self.fields = fields
         }
     }
 }

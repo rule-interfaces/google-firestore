@@ -17,12 +17,19 @@ extension Google.Firestore.Path.Project.Database.Operations {
         filter: String? = nil,
         pageSize: Int32? = nil,
         pageToken: String? = nil,
-        returnPartialSuccess: Bool? = nil
+        returnPartialSuccess: Bool? = nil,
+        fields: String? = nil
     ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningListOperationsResponse {
         try await self.contract.projects.databases.operations.list(
             projectId: self.projectId,
             databaseId: self.databaseId,
-            GoogleFirestoreContracts.API.Projects.Databases.Operations.Request.ListQuery(filter: filter, pageSize: pageSize, pageToken: pageToken, returnPartialSuccess: returnPartialSuccess)
+            GoogleFirestoreContracts.API.Projects.Databases.Operations.Request.ListQuery(
+                filter: filter,
+                pageSize: pageSize,
+                pageToken: pageToken,
+                returnPartialSuccess: returnPartialSuccess,
+                fields: fields
+            )
         )
     }
 }

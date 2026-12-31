@@ -16,7 +16,12 @@ extension GoogleFirestoreContracts.API.Projects.Databases {
     public struct Operations: Operations.Interface, Sendable {
         public protocol Interface {
             func cancel(projectId: String, databaseId: String, operationId: String, _ request: JSON) async throws(Google.Firestore.Failure)
-            func get(projectId: String, databaseId: String, operationId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
+            func get(
+                projectId: String,
+                databaseId: String,
+                operationId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.Operations.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleLongrunningOperation
             func delete(projectId: String, databaseId: String, operationId: String) async throws(Google.Firestore.Failure)
             func list(
                 projectId: String,
@@ -53,6 +58,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Operations.Get: HTTP.O
         \.databaseId
         "operations"
         \.operationId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.Operations.Request.GetQuery.self)
     }
 }
 
@@ -88,6 +94,17 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Operations {
 
 extension GoogleFirestoreContracts.API.Projects.Databases.Operations.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.Operations.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var filter: String?
         @Named("pageSize")
@@ -96,12 +113,14 @@ extension GoogleFirestoreContracts.API.Projects.Databases.Operations.Request {
         public var pageToken: String?
         @Named("returnPartialSuccess")
         public var returnPartialSuccess: Bool?
+        public var fields: String?
 
-        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil) {
+        public init(filter: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil, returnPartialSuccess: Bool? = nil, fields: String? = nil) {
             self.filter = filter
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.returnPartialSuccess = returnPartialSuccess
+            self.fields = fields
         }
     }
 }

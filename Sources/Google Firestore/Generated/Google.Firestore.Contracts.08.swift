@@ -20,17 +20,44 @@ extension GoogleFirestoreContracts.API.Projects.Databases {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct UserCreds: UserCreds.Interface, Sendable {
         public protocol Interface {
-            func disable(projectId: String, databaseId: String, userCredId: String, _ request: JSON) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
-            func enable(projectId: String, databaseId: String, userCredId: String, _ request: JSON) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
-            func resetPassword(projectId: String, databaseId: String, userCredId: String, _ request: JSON) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
-            func list(projectId: String, databaseId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListUserCredsResponse
+            func disable(
+                projectId: String,
+                databaseId: String,
+                userCredId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.DisableQuery,
+                _ request: JSON
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
+            func enable(
+                projectId: String,
+                databaseId: String,
+                userCredId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.EnableQuery,
+                _ request: JSON
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
+            func resetPassword(
+                projectId: String,
+                databaseId: String,
+                userCredId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.ResetPasswordQuery,
+                _ request: JSON
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
+            func list(
+                projectId: String,
+                databaseId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.ListQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1ListUserCredsResponse
             func create(
                 projectId: String,
                 databaseId: String,
                 _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.CreateQuery,
                 _ request: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.Create
             ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
-            func get(projectId: String, databaseId: String, userCredId: String) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
+            func get(
+                projectId: String,
+                databaseId: String,
+                userCredId: String,
+                _ query: GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.GetQuery
+            ) async throws(Google.Firestore.Failure) -> Google.Firestore.GoogleFirestoreAdminV1UserCreds
             func delete(projectId: String, databaseId: String, userCredId: String) async throws(Google.Firestore.Failure)
         }
     }
@@ -47,6 +74,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.List: HTTP.O
         "databases"
         \.databaseId
         "userCreds"
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.ListQuery.self)
     }
 }
 
@@ -74,6 +102,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Get: HTTP.Op
         \.databaseId
         "userCreds"
         \.userCredId
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.GetQuery.self)
     }
 }
 
@@ -100,6 +129,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Disable: HTT
         \.databaseId
         "userCreds"
         HTTP.Segment.Value<String>(ending: ":disable")
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.DisableQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -114,6 +144,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Enable: HTTP
         \.databaseId
         "userCreds"
         HTTP.Segment.Value<String>(ending: ":enable")
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.EnableQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -128,6 +159,7 @@ extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.ResetPasswor
         \.databaseId
         "userCreds"
         HTTP.Segment.Value<String>(ending: ":resetPassword")
+        HTTP.Query.form(GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request.ResetPasswordQuery.self)
         HTTP.Body.json(JSON.self)
     }
 }
@@ -138,12 +170,25 @@ extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds {
 
 extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("userCredsId")
         public var userCredsId: String?
+        public var fields: String?
 
-        public init(userCredsId: String? = nil) {
+        public init(userCredsId: String? = nil, fields: String? = nil) {
             self.userCredsId = userCredsId
+            self.fields = fields
         }
     }
 }
@@ -176,6 +221,50 @@ extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request {
             self.securePassword = securePassword
             self.state = state
             self.updateTime = updateTime
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DisableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct EnableQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleFirestoreContracts.API.Projects.Databases.UserCreds.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ResetPasswordQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
